@@ -180,7 +180,7 @@ for (const m of mapClips) {
       '| |_| | | | | | | |_) |  | |    / /   | | | | |  \\| |',
       '|  _  | | |_| | |  _ <   | |   / /_   | |_| | | |\\  |',
       '|_| |_|  \\___/  |_| \\_\\ |___| |____|   \\___/  |_| \\_|'
-    ].join('\\n');
+    ].join('\n');
     const el = document.createElement('div');
     el.id = 'film-end';
     el.innerHTML =

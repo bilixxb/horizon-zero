@@ -1,5 +1,22 @@
 {
-  "dependencies": {
-    "playwright-core": "^1.66.1"
+  "name": "horizon-zero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HORIZON ZERO — all-ASCII hypersonic horizon flight game. 60 km/h start, hold F for unlimited acceleration, five procedural sectors, pure ASCII visuals and HUD.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "preview": "node tests/server.mjs",
+    "build": "node build.mjs",
+    "test": "node tests/qa.mjs",
+    "test:maps": "node tests/maps.mjs",
+    "test:single": "node tests/single.mjs",
+    "video:record": "node tests/record.mjs",
+    "video:music": "node tests/make_music.mjs",
+    "video:assemble": "node tests/assemble_video.mjs",
+    "video:cover": "node tests/cover.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }
