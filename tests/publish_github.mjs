@@ -17,7 +17,7 @@ function gitApiPath(method, endpoint, body) {
 // 1. Collect deliverables (source, single-file game, docs, curated tests).
 const excludeDirs = new Set(['.git', 'node_modules', 'shots', 'rec']);
 const videoKeep = new Set(['cover.jpg', 'bilibili-title.txt', 'bilibili-description.txt', 'endcard.jpg']);
-const skipTest = /^(debug|raw|rawhigh|probe\d*|dump|bili_check|rerecord_end)/;
+const skipTest = /^(debug|raw|rawhigh|probe\d*|dump|bili_check|rerecord_end)|\.log$/;
 function walk(dir, rel, out) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const r = rel ? rel + '/' + ent.name : ent.name;

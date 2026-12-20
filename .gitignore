@@ -1,7 +1,6 @@
 node_modules/
 shots/
-tests/server.log
-tests/qa-run.log
+tests/*.log
 tests/qa-report.json
 tests/rec/
 docs/video/*.mp4
