@@ -10,7 +10,8 @@
 
 ![HORIZON ZERO — 全 ASCII 超音速飞行](https://github.com/bilixxb/horizon-zero/releases/download/v1.0.0/cover.jpg)
 
-**在线玩 / Play now：** 打开仓库里的单文件版本 [`horizon-zero.html`](horizon-zero.html)（完全离线、零依赖，双击即可飞行）。  
+**在线玩 / Play now：** <https://bilixxb.github.io/horizon-zero/> （GitHub Pages）  
+**离线玩：** 打开仓库里的单文件版本 [`horizon-zero.html`](horizon-zero.html)（完全离线、零依赖，双击即可飞行）。  
 **仓库：** <https://github.com/bilixxb/horizon-zero>
 
 ---

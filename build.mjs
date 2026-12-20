@@ -20,5 +20,7 @@ html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, rel) => {
 if (/src="js\/|href="styles\.css"/.test(html)) throw new Error('Un-inlined local asset remains');
 const out = path.join(ROOT, 'horizon-zero.html');
 fs.writeFileSync(out, html);
+// index.html is byte-identical so GitHub Pages serves the game at the site root.
+fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 const kb = (fs.statSync(out).size / 1024).toFixed(1);
 console.log('Built ' + out + ' (' + kb + ' KB)');

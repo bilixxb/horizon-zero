@@ -29,6 +29,7 @@ Enter 开始 / F 按住加力 / W S 俯仰 / A D 压坡转弯 / Q E 方向舵 / 
 
 【开源地址】
 GitHub：https://github.com/bilixxb/horizon-zero
+在线试玩：https://bilixxb.github.io/horizon-zero/
 单文件成品（离线双击即玩）：https://github.com/bilixxb/horizon-zero/blob/main/horizon-zero.html
 源码、测试与构建脚本、README 均在仓库内，MIT License。
 
