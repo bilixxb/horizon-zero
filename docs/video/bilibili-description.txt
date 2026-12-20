@@ -1,0 +1,36 @@
+震撼瘫坐！DeepSeek V4.1Flash 1214许愿式编程一轮直出超音速地平线飞行！
+
+【最初的请求 · 第一条消息原文】
+使用你最强的能力，使用html网页制作一个地平线飞行游戏，按F加速，初始速度为60km/h，可以无限加速到超音速，AAA级，包含平原，城市等场景地图，全部使用ascii字符渲染，包括HUD
+
+【一轮直出了什么】
+· 全程 100% ASCII 字符渲染：实时3D地形、城市天际线、玩家战机、检查门、速度线、音爆环、尾焰、爆炸、极光——连同机载HUD，全部只由 0x20–0x7E 的可打印 ASCII 字符组成，没有一张位图或游戏贴图。
+· 初始速度 60.0 km/h，按住 F 加力；速度以对数模型无限增长，从亚音速一路突破马赫1、马赫5、马赫25……显示不封顶，继续按就会继续涨。
+· 五张程序化扇区：AURELIA 暮光都会 / VERDANT DRIFT 翠野平原 / CRIMSON MESA 赤岩台地 / PELAGIC BLUE 翡翠群岛 / FROSTSPINE 霜脊极境（极夜与动态极光）。
+· HORIZON RUN 检查门玩法：双环检查门、居中穿门 PERFECT PASS、连击倍率、速度加分、漏门断连、自动恢复；撞机会损失机腹但保留得分。
+· 追尾 / 座舱第一人称双机位；机腹下移到屏幕底部的两块数据面板 PROPULSION / ENVELOPE 与 NAVIGATION / HORIZON RUN，中央准星与顶部方向带保持原位。
+· 原创程序化 Web Audio 音效（引擎、风噪、过门和弦、音爆、坠毁）；视频BGM为脚本合成的原创 Synthwave，不是版权曲目。
+· 单文件 HTML：字体、样式、脚本全部内联，零依赖、离线可玩、MIT 开源。
+
+【60秒看什么】
+00:00 出发终端：五扇区快速预览，ASCII 巨型字标
+00:06 AURELIA：60.0 km/h 起步，按住 F，以 700+ km/h 穿过第一道检查门 +509
+00:13 VERDANT DRIFT：金色农田与晨光，继续加速破 700 km/h
+00:19 CRIMSON MESA：赤岩台地与干河床
+00:25 PELAGIC BLUE：翡翠海面、波浪与群岛
+00:31 FROSTSPINE：极夜雪峰、星空与极光帘幕
+00:37 SONIC BARRIER：MACH 1.000 音爆环与提示，SUPERSONIC 状态
+00:44 COCKPIT VIEW：座舱视角，俯仰梯随姿态移动
+00:48 PAUSED：暂停菜单
+00:50 片尾：项目信息与开源地址
+
+【操作】
+Enter 开始 / F 按住加力 / W S 俯仰 / A D 压坡转弯 / Q E 方向舵 / C 切换机位 / H 精简 HUD / P Esc 暂停 / R 重飞 / M 静音 / 1–5 切换扇区
+
+【开源地址】
+GitHub：https://github.com/bilixxb/horizon-zero
+单文件成品（离线双击即玩）：https://github.com/bilixxb/horizon-zero/blob/main/horizon-zero.html
+源码、测试与构建脚本、README 均在仓库内，MIT License。
+
+【说明】
+本项目由 DeepSeek V4.1 Flash 在“1214 许愿式编程”中一轮直出；网页外壳使用 HTML/CSS，画面与 HUD 由 Canvas 逐格绘制 ASCII 字符；展示视频为真实 Chrome 运行录屏，仅添加章节标注、原创配乐与片尾卡片。

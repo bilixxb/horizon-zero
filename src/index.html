@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03070c">
+  <meta name="description" content="HORIZON ZERO 地平线·零：全 ASCII 字符渲染的超音速飞行游戏。按住 F 从 60 km/h 无限加速到超音速，飞越城市、平原、峡谷、群岛与极光冰原。">
+  <title>HORIZON ZERO — 地平线 · 零 // ASCII 超音速飞行</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app is-title" data-mode="title">
+    <div id="viewport" class="stage" aria-label="ASCII 飞行显示区">
+      <canvas id="screen" role="img" aria-label="由 ASCII 字符渲染的实时飞行画面与机载 HUD"></canvas>
+      <div class="crt" aria-hidden="true"></div>
+    </div>
+
+    <section id="landing" class="landing" aria-label="HORIZON ZERO 出发终端">
+      <div class="landing__veil" aria-hidden="true"></div>
+      <header class="topline">
+        <div class="topline__brand">
+          <span class="brand-glyph">H//Z</span>
+          <span class="brand-name">HORIZON PROGRAM</span>
+          <span class="topline__sep">/</span>
+          <span class="brand-sub">AEROSPACE FLIGHT TERMINAL 07</span>
+        </div>
+        <div class="topline__meta">
+          <span class="signal"><i></i>DEPARTURE ONLINE</span>
+          <span class="topline__sep">/</span>
+          <span id="clock">--:--:-- CST</span>
+        </div>
+      </header>
+
+      <main class="hero">
+        <div class="hero__intro">
+          <div class="eyebrow">
+            <span>FLIGHT SIMULATION</span><span class="eyebrow__line"></span><span>VOL. 01 / ASCII EDITION</span>
+          </div>
+
+          <pre class="ascii-logo" aria-hidden="true"> _   _    ___    ____    ___   _____    ___    _   _ 
+| | | |  / _ \  |  _ \  |_ _| |__  /   / _ \  | \ | |
+| |_| | | | | | | |_) |  | |    / /   | | | | |  \| |
+|  _  | | |_| | |  _ <   | |   / /_   | |_| | | |\  |
+|_| |_|  \___/  |_| \_\ |___| |____|   \___/  |_| \_|</pre>
+          <h1 class="sr-only">HORIZON ZERO 地平线·零</h1>
+          <div class="logo-foot">
+            <span class="logo-cn">地平线 <i>·</i> 零</span>
+            <span class="logo-rule" aria-hidden="true"></span>
+            <span class="logo-edition">HZN-7 / HYPERSONIC FLIGHT SYSTEM</span>
+          </div>
+
+          <p class="hero__headline">NO PIXELS. <span>NO CEILING.</span></p>
+          <p class="hero__lead">
+            从 <strong>60 km/h</strong> 起飞，按住 <kbd>F</kbd> 把油门推到底——直到音爆在机翼上炸开。
+            <span class="lead__dim">五张地貌各异的扇区；每一帧画面、每一个仪表，全部由 ASCII 字符构成。</span>
+          </p>
+
+          <div class="hero__actions">
+            <button id="btnLaunch" class="cta" type="button" aria-label="开始飞行，按回车键">
+              <span class="cta__key">ENTER</span>
+              <span class="cta__copy">
+                <strong>开始飞行 <small>BEGIN FLIGHT</small></strong>
+                <small class="cta__sector">SECTOR <span id="ctaSector">01 / AURELIA</span></small>
+              </span>
+              <span class="cta__arrow" aria-hidden="true">&gt;&gt;</span>
+            </button>
+            <div class="record-chip">
+              <span class="record-chip__label" id="titleBestLabel">AURELIA // LOCAL RECORD</span>
+              <strong id="titleBest">000,000</strong>
+              <span class="record-chip__unit">PT</span>
+            </div>
+          </div>
+
+          <ul class="quickkeys" aria-label="操作提示">
+            <li><kbd>F</kbd><span>按住加力<small>THRUST · NO LIMIT</small></span></li>
+            <li><span class="keys-pair"><kbd>W</kbd><kbd>S</kbd></span><span>抬头 / 俯冲<small>PITCH</small></span></li>
+            <li><span class="keys-pair"><kbd>A</kbd><kbd>D</kbd></span><span>压坡转弯<small>BANK &amp; TURN</small></span></li>
+            <li><kbd>C</kbd><span>切换机位<small>CHASE / COCKPIT</small></span></li>
+            <li><kbd>H</kbd><span>精简 HUD<small>CLEAN MODE</small></span></li>
+            <li><kbd>P</kbd><span>暂停飞行<small>PAUSE</small></span></li>
+          </ul>
+        </div>
+      </main>
+
+      <aside class="sector-panel" aria-label="扇区选择">
+        <div class="sector-panel__head">
+          <span><i>+</i> SELECT SECTOR</span>
+          <span>05 DROP ZONES</span>
+        </div>
+        <div id="sectorList" class="sector-list" role="group" aria-label="可用扇区"></div>
+        <div class="sector-meta" aria-live="polite">
+          <div class="sector-meta__tags">
+            <span class="tag-index">SECTOR <b id="metaIndex">01</b></span>
+            <span id="metaTag1">MEGACITY</span><span id="metaTag2">RIVER RUN</span><span id="metaTag3">DUSK</span>
+          </div>
+          <h2 class="sector-meta__title">
+            <span id="metaCode">AURELIA</span>
+            <small id="metaCn">奥蕾莉亚 · 暮光都会</small>
+          </h2>
+          <p id="metaDesc" class="sector-meta__desc">在赤霞与钢铁之间穿行。沿奥蕾莉亚河飞向中枢尖塔，楼群与灯火在两舷依次拉开。</p>
+          <dl class="telemetry">
+            <div><dt>WX</dt><dd id="metaWeather">DUSK / CLEAR</dd></div>
+            <div><dt>TEMP</dt><dd id="metaTemp">24°C</dd></div>
+            <div><dt>WIND</dt><dd id="metaWind">SW 14 KT</dd></div>
+            <div><dt>BEST</dt><dd><b id="metaBest">000,000</b> PT</dd></div>
+          </dl>
+        </div>
+        <div class="sector-panel__foot">
+          <span>按 <kbd>1</kbd>—<kbd>5</kbd> 切换扇区</span>
+          <span>飞行中同样有效</span>
+        </div>
+      </aside>
+
+      <footer class="landing__foot">
+        <span>HORIZON PROGRAM <i>/</i> FLIGHT TERMINAL 07</span>
+        <span class="landing__foot-keys"><b>F</b> 加力 <i>·</i> <b>W/S</b> 俯仰 <i>·</i> <b>A/D</b> 压坡 <i>·</i> <b>Q/E</b> 方向舵 <i>·</i> <b>R</b> 重飞 <i>·</i> <b>M</b> 静音</span>
+        <span>ALL GLYPHS ASCII / 0x20—0x7E</span>
+      </footer>
+    </section>
+
+    <div id="pause" class="overlay" hidden>
+      <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="pause-card__top"><span>FLIGHT SUSPENDED</span><span>HOLDING PATTERN</span></div>
+        <pre class="pause-art" aria-hidden="true"> ____       _      _   _   ____    _____   ____  
+|  _ \     / \    | | | | / ___|  | ____| |  _ \ 
+| |_) |   / _ \   | | | | \___ \  |  _|   | | | |
+|  __/   / ___ \  | |_| |  ___) | | |___  | |_| |
+|_|     /_/   \_\  \___/  |____/  |_____| |____/ </pre>
+        <h2 id="pauseTitle">飞行暂停 <small>PAUSED</small></h2>
+        <p class="pause-card__text">引擎怠速，云层和仪表暂时冻结。<br>准备好后，按 <kbd>P</kbd> 或 <kbd>ESC</kbd> 继续飞行。</p>
+        <div class="pause-card__actions">
+          <button type="button" class="btn btn--primary" data-action="resume"><span>继续飞行</span><kbd>P</kbd></button>
+          <button type="button" class="btn" data-action="restart"><span>从 60 km/h 重新起飞</span><kbd>R</kbd></button>
+          <button type="button" class="btn btn--ghost" data-action="title"><span>返回出发终端</span><kbd>ESC</kbd></button>
+        </div>
+        <div class="pause-card__hint">[F] 加力 · [W/S] 俯仰 · [A/D] 压坡转向 · [Q/E] 方向舵 · [C] 机位 · [H] 精简 HUD · [M] 静音</div>
+      </div>
+    </div>
+
+    <div id="boot" class="boot" aria-hidden="true">
+      <div class="boot__inner">
+        <div class="boot__mark">H//Z</div>
+        <div class="boot__text">POWERING FLIGHT TERMINAL <span class="boot__dots">...</span></div>
+        <div class="boot__bar"><i></i></div>
+      </div>
+    </div>
+    <noscript><div class="noscript">本飞行终端需要启用 JavaScript 才能渲染 ASCII 飞行画面。</div></noscript>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/aircraft.js"></script>
+  <script src="js/gates.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

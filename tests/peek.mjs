@@ -1,0 +1,18 @@
+import { chromium } from 'playwright-core';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const W = Number(process.argv[2] || 1280), H = Number(process.argv[3] || 720);
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--hide-scrollbars', '--force-device-scale-factor=1'] });
+const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+await p.goto('http://127.0.0.1:4173/src/index.html');
+await p.waitForFunction(() => document.documentElement.classList.contains('is-ready'));
+await p.waitForTimeout(1250);
+await p.screenshot({ path: path.join(ROOT, 'shots', `peek-${W}-title.png`) });
+await p.keyboard.press('Enter');
+await p.waitForTimeout(600);
+await p.evaluate(() => { window.HorizonZero.simulate(7.2, { thrust: true, dt: 0.016 }); });
+await p.waitForTimeout(350);
+await p.screenshot({ path: path.join(ROOT, 'shots', `peek-${W}-play.png`) });
+console.log(await p.evaluate(() => window.HorizonZero.getState()));
+await b.close();

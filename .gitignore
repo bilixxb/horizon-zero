@@ -1,0 +1,9 @@
+node_modules/
+shots/
+tests/server.log
+tests/qa-run.log
+tests/qa-report.json
+tests/rec/
+docs/video/*.mp4
+docs/video/*.wav
+*.tmp
